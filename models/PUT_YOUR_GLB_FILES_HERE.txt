@@ -1,0 +1,23 @@
+Put these files in this folder (exact names). Missing files are skipped and the game uses its built-in shapes.
+
+WEAPONS
+ thermal_sniper_rifle.glb                          https://skfb.ly/pv8GV   (sniper, slot 4)
+ m4_commando.glb                                   https://skfb.ly/pB6HR   (rifle, slot 1)
+ ak47.glb                                          https://skfb.ly/ptoIG   (press 1 again while holding the rifle to switch M4 <-> AK-47)
+ smg_model.glb                                     https://skfb.ly/pFAOJ   (SMG, slot 7)
+ hand-held_portable_grenade_launcherrpg.glb        https://skfb.ly/pFTDL   (RPG, slot 5)
+ scifi_pistol_fx20.glb                             https://skfb.ly/pGKGR   (pistol, slot 2)
+ combat_shotgun_franchi_spas_12.glb                https://skfb.ly/pGqBW   (shotgun, slot 6)
+ combat_knife.glb                                  https://skfb.ly/oTGuI   (knife, slot 3)
+PEOPLE
+ elite_federation_soldier.glb                      https://skfb.ly/pJoSX   (enemy soldiers and your squad)
+ vladimir_makarov.glb                              https://skfb.ly/6xtqV   (mission commanders)
+ general_shepherd.glb                              https://skfb.ly/psGEP   (General Shepherd)
+ ghost_mask.glb                                    https://skfb.ly/pu8xJ   (Ghost's mask)
+VEHICLES
+ hacker-craft_runabout.glb                         https://skfb.ly/oxYP7   (boats)
+ sdkfz_222.glb                                     https://skfb.ly/6VTxI   (jeeps and gun jeeps)
+ c-17_globemaster_iii__low_poly_3d_aircraft.glb    https://skfb.ly/pN6JU   (Runway Race plane)
+ f-111f_aardvark_with_gbu-10.glb                   (your attack plane file - Aircraft Carrier jet)
+
+If a model faces backwards in the game: weapon - press J, characters - press [, vehicles/planes - press ]. The page reloads and remembers it.
