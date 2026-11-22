@@ -1,0 +1,108 @@
+- 3d modellar first personda berkilib qolmoqda (bazilari) 
+- RPG teskari qo`ylib qolibdi.
+- Qurollardan Scope ni olib tashlang
+- AIRCRAFT CARRIER da O`yinchi "W" bosganda samolyot juda tez uchsin kemadan uzilguncha (bu katapulta effectini beradi.)
+- quyidagi modellar qo`shildi:
+             APC            https://skfb.ly/o7rUV       military_apc.glb                       (enemys transport)
+Aircraft Carrier            https://skfb.ly/6R6VY       gerald_ford_aircraft_carrier.glb       (for AIRCRAFT CARRIER mission.)
+Helicopter                  https://skfb.ly/pPDEE       mh-6_little_bird_low_poly.glb          (enemy`s Helicopter)
+Jeep                        https://skfb.ly/oxP86       low_poly_humvee_free.glb               (player`s car)
+SnowMobile                  https://skfb.ly/oQ7XR       ski_patrol_snowmobile_medpoly.glb      (SnowMobile for Clifhanger transport)
+Helicopter                  https://skfb.ly/ptEMq       eurocopter_tiger_attack_helicopter     (friend Helicopter for S.A.F. mission)
+flare gun                   https://skfb.ly/6VxKJ       flare_gun.glb                          (for S.A.F. mission.)
+tank                        https://skfb.ly/oSny9       c1_ariete_italian_mbt.glb              (enemy`s tank)
+truck                       https://skfb.ly/p7W6G       fmtv_m1085a_6x6_cargo_truck.glb        (truck for mission black raven.)
+
+
+- loading sahifasini qo`shing.
+- Mashina da First Person ga o`tsam faqat mashina ichi ko`rinmoqda, (yo`l, atrof ko`rinmayapti.)
+- pistol juda tepaga chiqib ketibdi, uni tushiring.
+- aftomat, sniper, pistol, ump dan scope ni olib tashlang.
+- 6 - slotdagi spas12 ham teskari bo`lib qolibdi.
+- Sniper quyidagidek bo`lsin: raqamlar bo`lsin (gradus), sniper dan poylagnda sniper scope dan tashqari hamma joy xira bo`lsin qora bo`lmasin.
+- ovozlarni ham qo`shing.
+- AIRCRAFT CARRIER missiyasida sherik samolyotlar ham qo`shing.
+- Runway race da samolyot tezligi mashina tezligidan 2km/h tezroq bo`lsin.
+- add mission: "S.A.F.". missiyada quyidagilar bo`ladi, odatdagidek missiya bo`ladi lekin dushman transportlari juda ko`payib ketadi va player 8 - slot dan flare gun oladi va 20 ta Helicopter uchib keladi 20 ta helicopter dan bittasi o`yinchining guruhi oldiga uchib keladi va o`yinchi o`z jamoasi bilan evakuatsiya qilinadi. (qolgan 19 ta vertolyot esa dushmanlarga hujum qiladi.)
+- turret for attack airplane
+- add name div to hud. (o`yinchi biror transport yoki user ga qaraganda uning ismi ko`rinsin. Do`stlarning ismlari: ko`k rangda, Dushmanlarning ismlari: qizil rangda ko`rinsin. )
+- make hud for drone
+- make hud for RPG
+- make hud for attack airplane.
+- mission general shepherd da quyidagi muammo bo`ld
+- quyidagilar almashtirildi:
+    Price --> James
+    Shepherd --> Victor
+    Rouch --> Tom
+    Call Of Duty --> Battle Face (o`yin nomi.)
+
+
+- papka joylashuvi: "Battle Face/sound"
+
+sound/                              # sounds folder
+├── player/                         # player`s sound folder
+│   ├── james/                      # james`s voices.
+│   ├── tom/                        # tom`s voices
+│   ├── player3/                    # player 3`s voices
+│   └── player4/                    # player 4`s voices
+│
+├── atmosphere/
+│        ├── rain.mp3               # Rain`s voice.
+│        ├── thunder.mp3            # thunder`s voice
+│        ├── thunders.mp3           # thunders(S) voice
+│        ├── war1.mp3               # war`s voices (war1 va war2 bir vaqtda qo`yilib ketmasin)
+│        └── war2.mp3               # war`s voice
+│
+├── transport/                                      # transport`s sound folder
+│	├── snowmobile/                                 # snowmobile`s sound folder
+│	├── attackplane/                                # attackplane`s voices folder
+│   │           └── eneginestarting.mp3             # when player clicks to "SPACE" in AIRCRAFT CARRIER mission.
+│	├── car/
+│	├── tank/
+│	└── helicopter/
+│               └── helicopterwithrain.mp3         # helicopter sound with Helicopter (buni faqat vertolyot va yomg`ir bo`lgan xaritada ishlating.)
+│
+└── weapon/                         # weapon`s sound folder
+        ├── machine/                # machine gun`s sound
+        ├── pistol/                 # pistol`s sound folder
+        ├── range/                  # range gun`s sound folder
+        │   └── sniper/             # sniper`s sound folder.
+        │       ├── fire.mp3        # sniper`s fire sound
+        │       └── reload.mp3      # sniper reload sound
+        │
+        ├── rifle/                  # rifles sound folder
+        │   ├── ak47/               # ak47`s sound folder
+        │   │   ├── fire.mp3        # ak47`s fire sound.
+        │   │   ├── reload.mp3      # ak47`s reload sound.        
+        │   │   └── geting.mp3      # ak47 getting sound.
+        │   │
+        │   └── m4a4/               # m4a4`s sound folder 
+        │       ├── fire.mp3        # m4a4`s fire sound
+        │       └── reload.mp3      # m4a4`s reload sound
+        │
+        ├── sharped/                # sharped gun`s sound folder
+        ├── rpg/                    # rpg`s sound effect
+        │     ├── lock.mp3          # when scope detect a enemy transport
+        │     ├── reload.mp3        # rpg`s reload sound.
+        │     └── fire.mp3          # rpg`s fire sound.
+        ├── shotgun/                # shotgun`s sound folder
+        │     ├── fire.mp3          # fire sound effect.
+        │     ├── fillone.mp3       # play this sound for fill per bullet to spas12.
+        │     └── openclose.mp3     # play this sound when player wants to reload spas12
+        └── smg/                    # smg gun`s sound folder
+
+PART 2
+- The players hasnt got ak47 only Enemies has got.
+- remove Magazine of all guns.
+- remove score system for per kills.
+- add Climb to Snow Mountains in Cliffhanger.
+- Runway Race missiyasidagi samolyotning tezligi baland bo`lsin lekin lekin Jeep ni ham tezligi baland bo`lsin. Jeep Ning tezligini Runway race da samolyot tezligidan 1 km/h baland bo`lsin.
+- add control (drone) likes attackplane.
+    Modules
+
+- add catapulte to AIRCRAFT CARRIER for start catapulte player should click to "SPACE" key.
+- add enemys drop thir gun when they killed.
+- fix reversed Flare gun problem.
+- fix the General Victor mission, the enemys attacks to player in snowmobile also on the water.
+- add water effects to game.
+- add boat and helicopter modules to All games.

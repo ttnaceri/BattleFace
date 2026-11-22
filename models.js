@@ -1,5 +1,6 @@
 // Put the .glb files into the "models" folder with EXACTLY these names.
 // h = height in metres (people), len = length in metres, rotY = extra rotation (radians), dy = vertical offset.
+// Optimized files (gltf-transform optimize: Draco / Meshopt / WebP) are supported.
 const MODEL_CFG={
  sniper:{file:"thermal_sniper_rifle.glb",len:1.0},
  m4:{file:"m4_commando.glb",len:.72},
@@ -9,7 +10,8 @@ const MODEL_CFG={
  pistol:{file:"scifi_pistol_fx20.glb",len:.26,dy:-.09},
  spas:{file:"combat_shotgun_franchi_spas_12.glb",len:.9,rotY:Math.PI},
  knife:{file:"combat_knife.glb",len:.3},
- flare:{file:"flare_gun.glb",len:.26},
+ flare:{file:"flare_gun.glb",len:.26,rotY:Math.PI},
+ bullet:{file:"bullet_caliber_9x19.glb",len:.12},
  soldier:{file:"elite_federation_soldier.glb",h:1.9},
  makarov:{file:"vladimir_makarov.glb",h:1.9},
  shepherd:{file:"general_shepherd.glb",h:1.9},
@@ -18,6 +20,7 @@ const MODEL_CFG={
  sdkfz:{file:"sdkfz_222.glb",len:5},
  humvee:{file:"low_poly_humvee_free.glb",len:4.8},
  apc:{file:"military_apc.glb",len:7},
+ btr:{file:"btr-82at_apc__russian_army_warno_mod.glb",len:7.7},
  tank:{file:"c1_ariete_italian_mbt.glb",len:9.7},
  truck:{file:"fmtv_m1085a_6x6_cargo_truck.glb",len:8},
  snowmobile:{file:"ski_patrol_snowmobile_medpoly.glb",len:3},

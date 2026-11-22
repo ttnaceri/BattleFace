@@ -1,0 +1,25 @@
+Weapons			            URL			                File
+Sniper			            https://skfb.ly/pv8GV       thermal_sniper_rifle.glb
+m4	    		            https://skfb.ly/pB6HR       m4_commando.glb
+smg		    	            https://skfb.ly/pFAOJ       smg_model.glb
+rpg		    	            https://skfb.ly/pFTDL       hand-held_portable_grenade_launcherrpg.glb
+pistol			            https://skfb.ly/pGKGR       scifi_pistol_fx20.glb
+spas12			            https://skfb.ly/pGqBW       combat_shotgun_franchi_spas_12.glb
+ak-47			            https://skfb.ly/ptoIG       ak47.glb
+knife			            https://skfb.ly/oTGuI       combat_knife.glb
+(enemy) solider		        https://skfb.ly/pJoSX       elite_federation_soldier.glb
+Makarov		    	        https://skfb.ly/6xtqV       vladimir_makarov.glb
+General Shepherd	        https://skfb.ly/psGEP       general_shepherd.glb
+Ghost mask                  https://skfb.ly/pu8xJ       ghost_mask.glb
+Boat		            	https://skfb.ly/oxYP7       hacker-craft_runabout.glb
+Jeep			            https://skfb.ly/6VTxI       sdkfz_222.glb
+Plane			            https://skfb.ly/pN6JU       c-17_globemaster_iii__low_poly_3d_aircraft.glb
+APC                         https://skfb.ly/o7rUV       military_apc.glb                       (enemys transport)
+Aircraft Carrier            https://skfb.ly/6R6VY       gerald_ford_aircraft_carrier.glb       (for AIRCRAFT CARRIER mission.)
+Helicopter                  https://skfb.ly/pPDEE       mh-6_little_bird_low_poly.glb          (enemy`s Helicopter)
+Jeep                        https://skfb.ly/oxP86       low_poly_humvee_free.glb               (player`s car)
+SnowMobile                  https://skfb.ly/oQ7XR       ski_patrol_snowmobile_medpoly.glb      (SnowMobile for Clifhanger transport)
+Helicopter                  https://skfb.ly/ptEMq       eurocopter_tiger_attack_helicopter     (friend Helicopter for S.A.F. mission)
+flare gun                   https://skfb.ly/6VxKJ       flare_gun.glb                          (for S.A.F. mission.)
+tank                        https://skfb.ly/oSny9       c1_ariete_italian_mbt.glb              (enemy`s tank)
+truck                       https://skfb.ly/p7W6G       fmtv_m1085a_6x6_cargo_truck.glb        (truck for mission black raven.)

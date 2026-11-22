@@ -1,0 +1,83 @@
+- papka joylashuvi: "Battle Face/sound"
+
+sound/                              # sounds folder
+├── player/                         # player`s sound folder
+│   ├── james/                      # james`s voices.
+│   ├── tom/                        # tom`s voices
+│   ├── player3/                    # player 3`s voices
+│   └── player4/                    # player 4`s voices
+│
+├── atmosphere/
+│        ├── war2.mp3               # war`s voice
+│        ├── rain.mp3               # Rain`s voice.
+│        ├── thunder.mp3            # thunder`s voice
+│        ├── thunders.mp3           # thunders(S) voice
+│        ├── war1.mp3               # war`s voices (war1 va war2 bir vaqtda qo`yilib ketmasin)
+│        │
+│        └── bullet/                # passing bullets sound effects folder.
+│               ├── bullet.mp3      
+│               ├── bullet1.mp3
+│               ├── bullet2.mp3
+│               ├── bullet3.mp3
+│               ├── bullet4.mp3
+│               └── bullet5.mp3
+├── transport/                                      # transport`s sound folder
+│	├── snowmobile/                                 # snowmobile`s sound folder
+│	├── attackplane/                                # attackplane`s voices folder
+│   │           └── eneginestarting.mp3             # when player clicks to "SPACE" in AIRCRAFT CARRIER mission.
+│	├── car/
+│	├── tank/
+│	└── helicopter/
+│               ├── fire.mp3                        # helicopter`s machine gun`s fire voice.
+│               ├── helicopter.mp3                  # helicopter enegine`s sound effect if it finished play this audio again.
+│               └── helicopterwithrain.mp3          # helicopter sound with Helicopter (buni faqat vertolyot va yomg`ir bo`lgan xaritada ishlating.)
+│
+└── weapon/                         # weapon`s sound folder
+        ├── machine/                # machine gun`s sound
+        ├── pistol/                 # pistol`s sound folder
+        ├── range/                  # range gun`s sound folder
+        │   └── sniper/             # sniper`s sound folder.
+        │       ├── fire.mp3        # sniper`s fire sound
+        │       └── reload.mp3      # sniper reload sound
+        │
+        ├── rifle/                  # rifles sound folder
+        │   ├── ak47/               # ak47`s sound folder
+        │   │   ├── fire.mp3        # ak47`s fire sound.
+        │   │   ├── reload.mp3      # ak47`s reload sound.        
+        │   │   └── geting.mp3      # ak47 getting sound.
+        │   │
+        │   └── m4a4/               # m4a4`s sound folder 
+        │       ├── fire.mp3        # m4a4`s fire sound
+        │       └── reload.mp3      # m4a4`s reload sound
+        │
+        ├── sharped/                # sharped gun`s sound folder
+        ├── rpg/                    # rpg`s sound effect
+        │     ├── lock.mp3          # when scope detect a enemy transport
+        │     ├── reload.mp3        # rpg`s reload sound.
+        │     └── fire.mp3          # rpg`s fire sound.
+        ├── shotgun/                # shotgun`s sound folder
+        │     ├── fire.mp3          # fire sound effect.
+        │     ├── fillone.mp3       # play this sound for fill per bullet to spas12.
+        │     └── openclose.mp3     # play this sound when player wants to reload spas12
+        └── smg/                    # smg gun`s sound folder
+
+PART 2
+- The players hasnt got ak47 only Enemies has got.
+- remove Magazine of all guns.
+- remove score system for per kills.
+- add Climb to Snow Mountains in Cliffhanger.
+- Runway Race missiyasidagi samolyotning tezligi baland bo`lsin lekin lekin Jeep ni ham tezligi baland bo`lsin. Jeep Ning tezligini Runway race da samolyot tezligidan 1 km/h baland bo`lsin.
+- add control (drone) likes attackplane.
+    Modules             url                     file name
+    Bullet              https://skfb.ly/pQCuP   bullet_caliber_9x19.glb
+    BTR                 https://skfb.ly/pQCuU   btr-82at_apc__russian_army_warno_mod.glb
+
+- add catapulte to AIRCRAFT CARRIER for start catapulte player should click to "SPACE" key.
+- add enemys drop thir gun when they killed.
+- fix reversed Flare gun problem.
+- add helicopter module to General Victor mission.
+- (vertolyot qanotlari aylanadigan bo`lsin.)
+- AIRCRAFT CARRIER da samolyotning pulumloyotini ikkita qiling.
+- (tank va BTR transportlari atrofga aylanib qaray oladi yani tepa tomoni bilan.)
+- also I use this library for optimization
+"npm install -g @gltf-transform/cli".
