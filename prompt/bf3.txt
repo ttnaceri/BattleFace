@@ -1,0 +1,94 @@
+sound/                              # sounds folder
+├── player/                         # player`s sound folder
+│   ├── james/                      # james`s voices.
+│   ├── tom/                        # tom`s voices
+│   ├── player3/                    # player 3`s voices
+│   └── player4/                    # player 4`s voices
+│
+├── atmosphere/
+│        ├── war2.mp3               # war`s voice
+│        ├── rain.mp3               # Rain`s voice.
+│        ├── thunder.mp3            # thunder`s voice
+│        ├── thunders.mp3           # thunders(S) voice
+│        ├── war1.mp3               # war`s voices (war1 va war2 bir vaqtda qo`yilib ketmasin)
+│        │
+│        └── bullet/                # passing bullets sound effects folder.
+│               ├── bullet.mp3      
+│               ├── bullet1.mp3
+│               ├── bullet2.mp3
+│               ├── bullet3.mp3
+│               ├── bullet4.mp3
+│               └── bullet5.mp3
+├── transport/                                      # transport`s sound folder
+│	├── snowmobile/                                 # snowmobile`s sound folder
+│	├── aircraftcarrier/                            # AIRCRAFT CARRIER`s sounds folder.
+│       │           ├── catapult.mp3                    # catapult sound.
+│	├── attackplane/                                # attackplane`s voices folder
+│       │           ├── enegine.mp3                     # when player in AIR.
+│       │           └── eneginestarting.mp3             # when starts AIRCRAFT CARRIER mission.
+│	├── car/
+│	├── plane/
+│       │      ├── enegine.mp3                          # when plane in air.               
+│       │      └── eneginestarting.mp3                  # when plane start moving.
+│	├── tank/
+│	└── helicopter/
+│               ├── fire.mp3                        # helicopter`s machine gun`s fire voice.
+│               ├── helicopter.mp3                  # helicopter enegine`s sound effect if it finished play this audio again.
+│               └── helicopterwithrain.mp3          # helicopter sound with Helicopter (buni faqat vertolyot va yomg`ir bo`lgan xaritada ishlating.)
+│
+└── weapon/                         # weapon`s sound folder
+        ├── machine/                # machine gun`s sound
+        ├── pistol/                 # pistol`s sound folder
+        ├── range/                  # range gun`s sound folder
+        │   └── sniper/             # sniper`s sound folder.
+        │       ├── fire.mp3        # sniper`s fire sound
+        │       └── reload.mp3      # sniper reload sound
+        │
+        ├── rifle/                  # rifles sound folder
+        │   ├── ak47/               # ak47`s sound folder
+        │   │   ├── fire.mp3        # ak47`s fire sound.
+        │   │   ├── reload.mp3      # ak47`s reload sound.        
+        │   │   └── geting.mp3      # ak47 getting sound.
+        │   │
+        │   └── m4a4/               # m4a4`s sound folder 
+        │       ├── fire.mp3        # m4a4`s fire sound
+        │       └── reload.mp3      # m4a4`s reload sound
+        │
+        ├── sharped/                # sharped gun`s sound folder
+        ├── rpg/                    # rpg`s sound effect
+        │     ├── lock.mp3          # when scope detect a enemy transport
+        │     ├── reload.mp3        # rpg`s reload sound.
+        │     └── fire.mp3          # rpg`s fire sound.
+        ├── shotgun/                # shotgun`s sound folder
+        │     ├── fire.mp3          # fire sound effect.
+        │     ├── fillone.mp3       # play this sound for fill per bullet to spas12.
+        │     └── openclose.mp3     # play this sound when player wants to reload spas12
+        └── smg/                    # smg gun`s sound folder
+
+- add "Behind Peace" mission to game.
+module name              module url             module file
+Water                   https://skfb.ly/oXWJD   ocean__water_perfect_loop.glb (animated module)
+Night                   https://skfb.ly/osLuS   night_sky_visible_spectrum_monochromatic.glb (night atmosphere)
+
+- add water module instead the Ocean, and Water.
+- add plane`s module to HALO JUMO also I hear fire sounds on the Air, fix this problem.
+- o`zingiz "Helicopter Rotor Wash Water Effect" modulensi yasang shuningdek samolyot va qayiq uchun ham.
+- Missiya paytida o`lib qolsa missiyani boshidan emas o`lgan paytidan biroz avvalroq paytga qaytib qolsin.
+- general victor Missiyasida dushmanlar qayiqda emas, snowmobile da turibtikan bu xatoni tuzating.
+- general victor missiyasidan "war" ovozlarni olib tashlang.
+- o`yin Pauza paytida ovozlar ummuman eshitilmasin.
+- qurolni tashlash deganda qurol yerga tushsin, va o`yinchi "E" kaliti orqali o`sha qurolga o`tishi mumkin.
+- qo`lida pistol o`rniga aftomat ham olish mumkin bo`lsin.
+- SNIPER scope huddi soatga o`xshab qolgan, dumaloqning chetlarini qora chegara qo`ying.
+- SNIPER SCOPE ni Jiddiyroq yaxshiroq ko`rinishga keltiring.
+- pistol ni biroz pastroqga tushiring.
+- Black raven Missiyasida esa shunday qilingki Yuk Mashina haydovchisini otishim bilan yuk mashina to`xtasin.
+- O`yinching sheriglarini ismi faqat name Div ichida ko`rinsin.
+- loading oynasida Loading % bilan ko`rinsin va 120% ga yetganda o`yin ochilsin.
+- BLACK RAVEN, Cliffhanger missiyasidan ham War ovozlarni olib tashlang.
+- AIRCRAFT CARRIER missiyasini boshlanishida o`yinchi "Space" kalitini bosmaguncha ucha olmaydi va "Space" kalitini bosganda "
+- AIRCRAFT CARRIER missiyasi boshlanishi bilanoq "sound/transport/attackplane/eneginestarting.mp3" bo`lsin va o`yin davomida "sound/transport/attackplane/enegine.mp3" ovoz bo`lsin.
+- AIRCRAFT CARRIER missiyasida o`yinchi turgan samolyot birinchi uchadi va 2 - 3 samolyotlar.
+- AIRCRAFT CARRIER missiyasi boshlanganida o`yinch "SPACE" kalitini bosganda 900 km/h tezlik bilan Katapultadan otiladi.
+- "Shift" kaliti Samolyot tezligini oshirsin va samolyot tezligi oshganda "Blur" effect bo`lsin.
+- add night module for night maps.
