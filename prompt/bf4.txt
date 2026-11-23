@@ -67,3 +67,5 @@ sound/                              # sounds folder
              └── UMP/                   # UMP (SMG) folder.
                     ├── fire.mp3        # UMP fire sound effect.
                     └── reload.mp3      # UMP reload sound effect.
+
+- Jump from airplane with TANK likes (Taxi 2) when player click to "SPACE" it means player deploy jump from airplane.
