@@ -7,7 +7,7 @@ const MODEL_CFG={
  ak:{file:"ak47.glb",len:.78},
  smg:{file:"smg_model.glb",len:.5},
  rpg:{file:"hand-held_portable_grenade_launcherrpg.glb",len:.9,rotY:Math.PI},
- pistol:{file:"scifi_pistol_fx20.glb",len:.26,dy:-.09},
+ pistol:{file:"scifi_pistol_fx20.glb",len:.26,dy:-.17},
  spas:{file:"combat_shotgun_franchi_spas_12.glb",len:.9,rotY:Math.PI},
  knife:{file:"combat_knife.glb",len:.3},
  flare:{file:"flare_gun.glb",len:.26,rotY:Math.PI},
@@ -28,5 +28,7 @@ const MODEL_CFG={
  tiger:{file:"eurocopter_tiger_attack_helicopter.glb",len:14},
  c17:{file:"c-17_globemaster_iii__low_poly_3d_aircraft.glb",len:36},
  f111:{file:"f-111f_aardvark_with_gbu-10.glb",len:15},
- carrier:{file:"gerald_ford_aircraft_carrier.glb",len:330,dy:-27}
+ carrier:{file:"gerald_ford_aircraft_carrier.glb",len:330,dy:-27},
+ water:{file:"ocean__water_perfect_loop.glb",len:1},
+ night:{file:"night_sky_visible_spectrum_monochromatic.glb",len:1}
 };
