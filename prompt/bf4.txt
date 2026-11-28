@@ -69,3 +69,35 @@ sound/                              # sounds folder
                     └── reload.mp3      # UMP reload sound effect.
 
 - Jump from airplane with TANK likes (Taxi 2) when player click to "SPACE" it means player deploy jump from airplane.
+- models/ --> module/ o`zgartirildi.
+
+men modellarni qo`lda joylashtirib chiqdim
+        module/extra/item/bullet_caliber_9x19.glb
+        module/prop/gerald_ford_aircraft_carrier.glb
+        module/prop/ocean__water_perfect_loop.glb
+        module/solider/elite_federation_soldier.glb
+        module/solider/general_shepherd.glb
+        module/solider/ghost_mask.glb
+        module/solider/vladimir_makarov.glb
+        module/transport/btr-82at_apc__russian_army_warno_mod.glb
+        module/transport/c-17_globemaster_iii__low_poly_3d_aircraft.glb
+        module/transport/c1_ariete_italian_mbt.glb
+        module/transport/eurocopter_tiger_attack_helicopter.glb
+        module/transport/f-111f_aardvark_with_gbu-10.glb
+        module/transport/fmtv_m1085a_6x6_cargo_truck.glb
+        module/transport/hacker-craft_runabout.glb
+        module/transport/low_poly_humvee_free.glb
+        module/transport/mh-6_little_bird_low_poly.glb
+        module/transport/military_apc.glb
+        module/transport/sdkfz_222.glb
+        module/transport/ski_patrol_snowmobile_medpoly.glb
+        module/weapon/ak47-optimized.glb
+        module/weapon/ak47.glb
+        module/weapon/combat_knife.glb
+        module/weapon/combat_shotgun_franchi_spas_12.glb
+        module/weapon/flare_gun.glb
+        module/weapon/hand-held_portable_grenade_launcherrpg.glb
+        module/weapon/m4_commando.glb
+        module/weapon/scifi_pistol_fx20.glb
+        module/weapon/smg_model.glb
+        module/weapon/thermal_sniper_rifle.glb
