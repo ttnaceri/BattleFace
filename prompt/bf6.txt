@@ -4,4 +4,8 @@
 - Borishi shart bo`lgan manzilda "qizil" dumaloq uzun doira bo`lmasin.
 - "CLIFFHANGER" va uning qochish sahnalari bitta xaritada bo`lsin.
 - FINAL STAND va uning qochish sahnalari ham bitta xaritada bo`lsin.
-- 
+- make Main Menu with There buttons: Settings, Play, Profile and other buttons.
+- TANK DROP missiyasida Atrof Ko`rinmayapti, (Kamera joylashuvini biroz o`zgartiring.)
+- TANK DROP missiyasiga quydidagi musiqalarni qo`shing
+    O`yin boshlanishi bilanoq: "sound/music/start.mp3"
+    TANK Samolyotdan sakragandan keyin: "sound/music/after.mp3" (musiqa tugab qolsa avtomatik yana qo`yilsin), (Yerga tushgandan keyin barcha musiqalar to`xtatilsin.)

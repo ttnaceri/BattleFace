@@ -5,7 +5,6 @@
 #>
 [CmdletBinding(SupportsShouldProcess = $true)]
 param([string]$Source = ".", [string]$Dest = ".\module", [switch]$Copy)
-
 $map = [ordered]@{
   "weapon" = @("thermal_sniper_rifle.glb","m4_commando.glb","ak47.glb","ak47-optimized.glb","smg_model.glb","hand-held_portable_grenade_launcherrpg.glb","scifi_pistol_fx20.glb","combat_shotgun_franchi_spas_12.glb","combat_knife.glb","flare_gun.glb")
   "solider" = @("elite_federation_soldier.glb","vladimir_makarov.glb","general_shepherd.glb","ghost_mask.glb")
@@ -13,13 +12,11 @@ $map = [ordered]@{
   "prop" = @("gerald_ford_aircraft_carrier.glb","ocean__water_perfect_loop.glb","night_sky_visible_spectrum_monochromatic.glb")
   "extra\item" = @("bullet_caliber_9x19.glb")
 }
-
 $Source = (Resolve-Path -LiteralPath $Source).Path
 if (-not (Test-Path -LiteralPath $Dest)) { New-Item -ItemType Directory -Path $Dest -Force | Out-Null }
 $Dest = (Resolve-Path -LiteralPath $Dest).Path
 $all = Get-ChildItem -LiteralPath $Source -Recurse -File -Filter "*.glb" -ErrorAction SilentlyContinue
 $done = 0; $skipped = 0; $missing = @()
-
 foreach ($folder in $map.Keys) {
   $target = Join-Path $Dest $folder
   if (-not (Test-Path -LiteralPath $target)) { New-Item -ItemType Directory -Path $target -Force | Out-Null }
