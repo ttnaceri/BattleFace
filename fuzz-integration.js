@@ -175,6 +175,17 @@
     multiplayerRoom: null,
   };
 
+  const onlineButton = document.getElementById("online");
+  if (onlineButton) {
+    onlineButton.style.display = "block";
+    if (!window.FuzzIntegration.isInFuzz) {
+      onlineButton.textContent = "MULTIPLAYER · FUZZ LOGIN";
+      onlineButton.addEventListener("click", () => {
+        window.alert("Multiplayer o‘ynash uchun Battle Face’ni Fuzz akkauntingiz orqali oching.");
+      });
+    }
+  }
+
   if (parentOrigin && window.self !== window.parent) {
     window.addEventListener("message", (event) => {
       if (event.origin !== parentOrigin || event.source !== window.parent) return;
@@ -194,9 +205,7 @@
       }
     });
 
-    const onlineButton = document.getElementById("online");
     if (onlineButton) {
-      onlineButton.style.display = "block";
       onlineButton.addEventListener("click", async () => {
         try {
           if (multiplayerRoom) {
