@@ -42,6 +42,31 @@ const knv=new THREE.Group();{const bl=new THREE.Mesh(new THREE.BoxGeometry(.025,
 const snw=new THREE.Points(new THREE.BufferGeometry().setAttribute("position",new THREE.BufferAttribute(new Float32Array(1200).map((v,i)=>i%3==0?rnd(-15,15):i%3==1?rnd(-9,9):rnd(-22,2)),3)),new THREE.PointsMaterial({color:0xffffff,size:.12}));C.add(snw);snw.visible=false;
 let world,obs,mesh,en,P,lvl=0,state="menu",kills=0,total=0,locked=false,lockOK=false;
 const fuzzActors=new Map();
+let rosterOpen=false;
+function renderMultiplayerRoster(room){
+ const panel=$("players");if(!panel)return;
+ panel.replaceChildren();
+ const players=Array.isArray(room?.players)?room.players:[];
+ if(!room||!players.length){rosterOpen=false;panel.style.display="none";panel.setAttribute("aria-hidden","true");return}
+ const heading=document.createElement("div");heading.className="players-heading";
+ const title=document.createElement("span");title.textContent="SQUAD";
+ const count=document.createElement("span");count.textContent=`${players.length}/${room.maxPlayers||players.length} · ${room.code||"ROOM"}`;
+ heading.append(title,count);panel.appendChild(heading);
+ const list=document.createElement("ul");
+ const localId=window.FuzzIntegration?.profile?.id;
+ for(const player of players){
+  if(!player||typeof player.id!=="string")continue;
+  const row=document.createElement("li");row.className=player.online?"online":"offline";
+  const indicator=document.createElement("span");indicator.className="player-status";
+  const name=document.createElement("span");name.className="player-name";name.textContent=typeof player.name==="string"&&player.name.trim()?player.name.slice(0,40):"Player";
+  const status=document.createElement("span");status.className="player-state";
+  const isYou=player.id===localId;status.textContent=isYou?"YOU":player.online?"ONLINE":"OFFLINE";
+  if(isYou)name.classList.add("player-you");
+  row.append(indicator,name,status);list.appendChild(row);
+ }
+ panel.appendChild(list);
+ panel.style.display=rosterOpen?"block":"none";panel.setAttribute("aria-hidden",rosterOpen?"false":"true");
+}
 function updateFuzzActor(id,name,position){
  if(!id||id===window.FuzzIntegration?.profile?.id||!position||!Number.isFinite(position.x)||!Number.isFinite(position.z))return;
  let actor=fuzzActors.get(id);
@@ -52,16 +77,23 @@ function updateFuzzActor(id,name,position){
 window.addEventListener("fuzz:multiplayer",event=>{
  const message=event.detail||{};
  if(message.type=="snapshot"){
+  if(message.room){window.FuzzIntegration.multiplayerRoom=message.room;renderMultiplayerRoster(message.room)}
   for(const [id,position] of Object.entries(message.positions||{})){const player=message.room?.players?.find(item=>item.id===id);updateFuzzActor(id,player?.name,position)}
  }else if(message.type=="position"){
   const player=message.room?.players?.find(item=>item.id===message.playerId);
   updateFuzzActor(message.playerId,player?.name,message.position);
+ }else if(message.type=="player_joined"){
+  const room=window.FuzzIntegration?.multiplayerRoom;
+  if(room&&message.player?.id){room.players=room.players||[];room.players=room.players.filter(item=>item.id!==message.player.id).concat(message.player);renderMultiplayerRoster(room)}
  }else if(message.type=="player_left"){
   const actor=fuzzActors.get(message.player?.id);if(actor)S.remove(actor);
   fuzzActors.delete(message.player?.id);
+  const room=window.FuzzIntegration?.multiplayerRoom;
+  if(room&&message.player?.id){room.players=room.players||[];room.players=room.players.map(item=>item.id===message.player.id?{...item,online:false}:item);renderMultiplayerRoster(room)}
  }else if(message.type=="left"){
   for(const actor of fuzzActors.values())S.remove(actor);
   fuzzActors.clear();
+  rosterOpen=false;renderMultiplayerRoster(null);
  }
 });
 window.addEventListener("fuzz:pause",event=>{
@@ -242,7 +274,7 @@ function mountE(e){if(e.mnt)return;e.mnt=1;const s=mkSled();world.remove(s);s.sc
 function boom(p){vehs.forEach(v=>{if(!v.dead&&Math.hypot(v.g.position.x-p.x,v.g.position.z-p.z)<8)vhit(v,120,1)});noise(45);snd(50,.6,.4,"sawtooth");for(const e of en){if(e.dead)continue;const d=Math.hypot(e.g.position.x-p.x,e.g.position.z-p.z);if(d<8)hitE(e,(1-d/8)*(e.boss?150:200),0,"GRENADE KILL")}const d=Math.hypot(P.x-p.x,P.z-p.z);if(d<6)hurt((1-d/6)*60)}
 function hurt(d){if(P.inv>0)return;P.hp-=d;P.hurt=4;$("dmg").style.opacity=Math.min(.7,.1+(100-P.hp)/150);snd(60,.15,.2,"triangle");
  if(P.hp<=0)die();upd()}
-function show(t,p,b){silence();$("msel").style.display=(b=="DEPLOY"||b=="NEXT MISSION")?"none":"flex";$("ov").style.display="flex";$("hud").style.display="none";$("ov").querySelector("h1").textContent=t;$("ot").textContent=p;$("go").textContent=b;
+function show(t,p,b){silence();rosterOpen=false;renderMultiplayerRoster(window.FuzzIntegration?.multiplayerRoom);$("msel").style.display=(b=="DEPLOY"||b=="NEXT MISSION")?"none":"flex";$("ov").style.display="flex";$("hud").style.display="none";$("ov").querySelector("h1").textContent=t;$("ot").textContent=p;$("go").textContent=b;
  if(document.pointerLockElement)document.exitPointerLock()}
 function die(){if(rewind())return;STAT.deaths++;saveStat();if(window.FuzzIntegration?.isInFuzz)window.FuzzIntegration.endSession("defeat",score||kills);state="dead";show("K.I.A.","You were taken down. Regroup and try the mission again.","RETRY MISSION")}
 function endLevel(){
@@ -281,9 +313,9 @@ addEventListener("mousedown",e=>{if(e.button==0)mouseDown=true;if(e.button==2){a
 addEventListener("mouseup",e=>{if(e.button==0)mouseDown=false});
 addEventListener("mousemove",e=>{if(state!="play")return;if(!locked&&lockOK)return;
  const k=ads?Math.max(.12,.9/(zm()||1.2)):1;P.yaw-=e.movementX*.0022*k*SET.sens;P.pitch-=e.movementY*.0022*k*SET.sens;P.pitch=Math.max(-1.4,Math.min(1.4,P.pitch))});
-addEventListener("keydown",e=>{keys[e.code]=1;if(cm&&/^Digit[1-5]$/.test(e.code)){att(["op","sup","grip","las","spec"][+e.code[5]-1]);return}if(e.code=="KeyR"&&state=="play")reload();
+addEventListener("keydown",e=>{keys[e.code]=1;if(e.code=="Tab"&&state=="play"&&window.FuzzIntegration?.multiplayerRoom){e.preventDefault();if(!e.repeat){rosterOpen=true;renderMultiplayerRoster(window.FuzzIntegration.multiplayerRoom)}return}if(cm&&/^Digit[1-5]$/.test(e.code)){att(["op","sup","grip","las","spec"][+e.code[5]-1]);return}if(e.code=="KeyR"&&state=="play")reload();
  if(state=="play"){if(e.code=="Digit1")sw(0);if(e.code=="Digit2")sw(1);if(e.code=="Digit3")sw(2);if(e.code=="Digit4")sw(3);if(e.code=="Digit5")sw(6);if(e.code=="Digit7")sw(4);if(e.code=="Digit8"&&LV[lvl].saf)sw(8);if(e.code=="Digit6")sw(5);if(e.code=="KeyT")ksUse();if(e.code=="KeyB")smoke();if(e.code=="KeyY")att("sup");if(e.code=="KeyU")att("grip");if(e.code=="KeyL")att("las");if(e.code=="KeyI")att("spec");if(e.code.startsWith("Alt")){e.preventDefault();cust()}if(e.code=="KeyH")flash();if(e.code=="KeyX")knife();if(e.code=="KeyF")useF();if(e.code=="KeyE")useE();if(e.code=="KeyK")bino=!bino;if(e.code=="KeyJ"){const k=cur==0?(rskin?"ak":"m4"):(cur==1&&S2.type=="ak"?"ak":["","pistol","knife","sniper","smg","spas","rpg","","flare"][cur]);if(k&&MD&&MD[k])flipKey(k)}if(e.code=="BracketLeft"&&MD)flipKey("c");if(e.code=="BracketRight"&&MD)flipKey("v");if(e.code=="KeyC"){if(P.veh||escMode==3||DR)fpv=!fpv;else{P.cr=!P.cr;P.pr=0}}if(e.code=="KeyV")slide();if(e.code=="ControlLeft"){P.pr=!P.pr;P.cr=0}if(e.code=="CapsLock")slow=e.getModifierState("CapsLock");if(e.code=="KeyG")thr();if(e.code=="KeyN"&&(nv||P.nb>5))nvToggle();}if(e.code=="Space")e.preventDefault()});
-addEventListener("keyup",e=>{if(e.code.startsWith("Alt"))e.preventDefault();keys[e.code]=0;if(e.code=="CapsLock")slow=e.getModifierState("CapsLock")});
+addEventListener("keyup",e=>{if(e.code.startsWith("Alt"))e.preventDefault();if(e.code=="Tab"&&window.FuzzIntegration?.multiplayerRoom){e.preventDefault();rosterOpen=false;renderMultiplayerRoster(window.FuzzIntegration.multiplayerRoom)}keys[e.code]=0;if(e.code=="CapsLock")slow=e.getModifierState("CapsLock")});
 addEventListener("resize",()=>{R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()});
 const ray2=new THREE.Raycaster();
 function los(e){

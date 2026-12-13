@@ -179,13 +179,14 @@
     window.addEventListener("message", (event) => {
       if (event.origin !== parentOrigin || event.source !== window.parent) return;
       if (event.data?.type === "fuzz:identity" && event.data.profile) {
+        const id = typeof event.data.profile.id === "string" ? event.data.profile.id : "";
         const nickname = typeof event.data.profile.nickname === "string"
           ? event.data.profile.nickname.slice(0, 40)
           : "";
-        if (nickname) {
-          window.FuzzIntegration.profile = { nickname };
+        if (id || nickname) {
+          window.FuzzIntegration.profile = { id, nickname: nickname || "Player" };
           const callsign = document.getElementById("pn");
-          if (callsign) callsign.textContent = nickname;
+          if (callsign) callsign.textContent = nickname || "Player";
         }
       }
       if (event.data?.type === "fuzz:break-menu" && typeof event.data.paused === "boolean") {
