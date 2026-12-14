@@ -34,13 +34,4 @@ canvas{display:block;position:relative;z-index:0}
 #evi{position:absolute;left:50%;top:38px;transform:translateX(-50%);font-size:13px;letter-spacing:2px;text-shadow:0 1px 3px #000}
 #pn{position:absolute;left:24px;bottom:62px;font-size:13px;letter-spacing:3px;color:#5ab0ff}
 #comp{position:absolute;left:50%;top:14px;transform:translateX(-50%);font-size:14px;letter-spacing:3px;text-shadow:0 1px 3px #000}
-#players{display:none;position:absolute;top:58px;right:24px;width:min(300px,calc(100vw - 48px));max-height:55vh;overflow:auto;box-sizing:border-box;padding:12px;background:#080d0ee8;border:1px solid #ffffff55;border-radius:4px;color:var(--fg);text-shadow:0 1px 3px #000}
-#players .players-heading{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px;padding-bottom:7px;border-bottom:1px solid #ffffff35;color:var(--ac);font-size:12px;font-weight:bold;letter-spacing:1px}
-#players ul{list-style:none;padding:0;margin:0}
-#players li{display:flex;align-items:center;gap:8px;padding:6px 2px;font-size:13px}
-#players .player-status{width:8px;height:8px;flex:none;border-radius:50%;background:#7d8585}
-#players li.online .player-status{background:#57d887;box-shadow:0 0 7px #57d88788}
-#players .player-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#players .player-state{margin-left:auto;color:#9aa3a3;font-size:11px}
-#players .player-you{color:#7dc4ff}
 body.nv canvas#c3{filter:grayscale(1) sepia(1) hue-rotate(55deg) saturate(5) brightness(1.7)}

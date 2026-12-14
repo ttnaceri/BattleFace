@@ -1,0 +1,6 @@
+{
+  "name": "battle-face-mp-tests",
+  "private": true,
+  "scripts": { "test": "node mp.bridge.test.cjs && node game.int.cjs" },
+  "devDependencies": { "jsdom": "^24.0.0" }
+}
