@@ -26,3 +26,12 @@ Damage from clients would be client-trusted, which the Fuzz docs say must be doc
 
 Tests (optional, needs Node.js):
   cd tests && npm install && npm test
+
+LOBBY (v3)
+----------
+MULTIPLAYER -> SERVERS      table of open servers (code, players, status), JOIN.
+MULTIPLAYER -> PRIVATE JOIN enter the server code from the host, then JOIN.
+MULTIPLAYER -> CREATE SERVER (PRO) preview form. Not active yet: PRO status and server settings
+                            (map, mode, bots, teams, money) need Fuzz/backend support first.
+MULTIPLAYER -> ADDONS       enable or disable JSON addons from the addons/ folder.
+Addons: see addons/README-ADDON-FORMAT.md. Run BUILD-ADDONS-INDEX.ps1 after adding a folder.

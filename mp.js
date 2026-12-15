@@ -123,8 +123,10 @@
     else if (!online) setStatus('Fuzz akkauntiga kiring. Multiplayer hisob talab qiladi.');
     else if (!MP.room) setStatus('Akkaunt: ' + MP.profile.nickname + '. Xona tanlang.');
     actions.appendChild(btn('MATCHMAKE', matchmake, true));
-    actions.appendChild(btn('CREATE ROOM', createRoom));
-    actions.appendChild(btn('REFRESH', listRooms));
+    actions.appendChild(btn('SERVERS', openServers));
+    actions.appendChild(btn('PRIVATE JOIN', openPrivateJoin));
+    actions.appendChild(btn('CREATE SERVER (PRO)', openCreateServer));
+    actions.appendChild(btn('ADDONS', openAddons));
     actions.appendChild(btn('LEAVE', function () { leaveRoom(false); }));
     [].forEach.call(actions.querySelectorAll('button'), function (b) {
       if (b.textContent !== 'LEAVE') b.disabled = !online;
@@ -415,6 +417,150 @@
       r.label.style.display = 'block';
     });
   };
+
+  /* ---------- Popups: servers table, private join, create server (PRO), addons ---------- */
+
+  var popup = document.createElement('div');
+  popup.id = 'mpPopup';
+  popup.style.cssText = 'position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);font-family:Arial,sans-serif;color:#e3ecd9';
+  popup.innerHTML = '<div id="mpPopBox" style="background:#0c120c;border:1px solid #f0b429;padding:20px 24px;width:min(560px,92vw);max-height:84vh;overflow:auto"></div>';
+  document.body.appendChild(popup);
+
+  function showPopup(title, buildBody) {
+    var box = document.getElementById('mpPopBox');
+    box.innerHTML = '';
+    var h = document.createElement('h3');
+    h.textContent = title;
+    h.style.cssText = 'margin:0 0 12px;color:#f0b429;letter-spacing:3px';
+    box.appendChild(h);
+    var body = document.createElement('div');
+    box.appendChild(body);
+    buildBody(body);
+    var close = btn('CLOSE', function () { popup.style.display = 'none'; });
+    close.style.marginTop = '14px';
+    box.appendChild(close);
+    popup.style.display = 'flex';
+  }
+
+  function note(text) {
+    var n = document.createElement('div');
+    n.style.cssText = 'opacity:.8;font-size:13px;margin:6px 0;line-height:1.5';
+    n.textContent = text;
+    return n;
+  }
+
+  function serverTable(rooms, onJoin) {
+    var wrap = document.createElement('table');
+    wrap.style.cssText = 'width:100%;border-collapse:collapse;font-size:14px';
+    wrap.innerHTML = '<tr style="color:#f0b429;text-align:left"><th>CODE</th><th>PLAYERS</th><th>STATUS</th><th></th></tr>';
+    if (!rooms.length) {
+      var empty = document.createElement('tr');
+      empty.innerHTML = '<td colspan="4" style="padding:10px 0;opacity:.7">No open servers right now.</td>';
+      wrap.appendChild(empty);
+    }
+    rooms.forEach(function (room) {
+      var tr = document.createElement('tr');
+      tr.style.borderTop = '1px solid #1d241d';
+      tr.innerHTML = '<td style="padding:7px 0">' + room.code + '</td><td>' + room.players.length + ' / ' + room.maxPlayers +
+        '</td><td>' + (room.status || 'waiting') + '</td><td></td>';
+      tr.lastChild.appendChild(btn('JOIN', function () { onJoin(room); }));
+      wrap.appendChild(tr);
+    });
+    return wrap;
+  }
+
+  function openServers() {
+    showPopup('SERVERS', function (body) {
+      var status = note('Loading...');
+      body.appendChild(status);
+      request('rooms:list').then(function (data) {
+        status.remove();
+        body.appendChild(serverTable((data && data.rooms) || [], function (room) {
+          popup.style.display = 'none';
+          joinRoom(room.id);
+        }));
+      }).catch(function (e) { status.textContent = e.message; });
+    });
+  }
+
+  function openPrivateJoin() {
+    showPopup('PRIVATE JOIN', function (body) {
+      body.appendChild(note('Enter the server code the host gave you.'));
+      var input = document.createElement('input');
+      input.type = 'text';
+      input.maxLength = 12;
+      input.placeholder = 'CODE';
+      input.style.cssText = 'width:100%;padding:10px;font-size:18px;letter-spacing:4px;text-transform:uppercase;background:#100b0a;color:#fff;border:1px solid #6b7a63';
+      body.appendChild(input);
+      var msg = note('');
+      body.appendChild(msg);
+      var go = btn('JOIN', function () {
+        var code = input.value.trim().toUpperCase();
+        if (!code) { msg.textContent = 'Enter a code.'; return; }
+        // The room list includes waiting rooms; match the code locally, then join by room id.
+        request('rooms:list').then(function (data) {
+          var room = ((data && data.rooms) || []).filter(function (r) { return r.code === code; })[0];
+          if (!room) { msg.textContent = 'No server with this code.'; return; }
+          popup.style.display = 'none';
+          joinRoom(room.id);
+        }).catch(function (e) { msg.textContent = e.message; });
+      }, true);
+      go.style.marginTop = '10px';
+      body.appendChild(go);
+      input.focus();
+    });
+  }
+
+  function openCreateServer() {
+    showPopup('CREATE SERVER (PRO)', function (body) {
+      body.appendChild(note('Only PRO accounts can host a server. Server settings are not saved on the backend yet, so this form is a preview. Creating a room now uses the default settings.'));
+      var fields = [
+        ['Map', ['Arena (original)']],
+        ['Max players', ['2', '4', '8', '16', '32']],
+        ['Mode', ['Free for all (players)', 'Team vs team (players)', 'Bots (max 4, no teams)']],
+        ['Bot difficulty', ['Easy', 'Normal', 'Hard']],
+        ['Team', ['Team A', 'Team B', 'Spectator']],
+        ['Starting money', ['1000', '2500', '5000']]
+      ];
+      fields.forEach(function (f) {
+        var row = document.createElement('div');
+        row.style.cssText = 'margin:8px 0';
+        row.innerHTML = '<div style="margin-bottom:4px">' + f[0] + '</div>';
+        var sel = document.createElement('select');
+        sel.disabled = true;
+        f[1].forEach(function (opt) { var o = document.createElement('option'); o.textContent = opt; sel.appendChild(o); });
+        sel.style.cssText = 'width:100%;padding:8px;background:#100b0a;color:#fff;border:1px solid #6b7a63';
+        row.appendChild(sel);
+        body.appendChild(row);
+      });
+      var go = btn('CREATE', function () { createRoom(); popup.style.display = 'none'; });
+      go.style.marginTop = '10px';
+      body.appendChild(go);
+    });
+  }
+
+  function openAddons() {
+    showPopup('ADDONS', function (body) {
+      body.appendChild(note('Addons are JSON mods placed in the "addons" folder. Reload the page after adding one.'));
+      var list = document.createElement('div');
+      body.appendChild(list);
+      if (!window.Addons) { list.textContent = 'Addon system not loaded.'; return; }
+      window.Addons.load().then(function (items) {
+        if (!items.length) { list.textContent = 'No addons found in the addons folder.'; return; }
+        items.forEach(function (a) {
+          var row = document.createElement('label');
+          row.style.cssText = 'display:block;padding:8px 0;border-bottom:1px solid #1d241d';
+          var cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = a.enabled;
+          cb.onchange = function () { window.Addons.setEnabled(a.id, cb.checked); };
+          row.appendChild(cb);
+          row.appendChild(document.createTextNode(' ' + a.name + ' v' + a.version + ' · ' + a.type + (a.error ? ' · INVALID: ' + a.error : '')));
+          list.appendChild(row);
+        });
+      });
+    });
+  }
 
   MP.lobby = function () {
     panel.style.display = 'flex';
