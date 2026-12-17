@@ -21,4 +21,6 @@
 <script src="game.js"></script>
 <script src="mp.js"></script>
 <script src="addons.js"></script>
+<script src="skins.js"></script>
+<script>if(window.Skins){Skins.load().then(function(){return Skins.syncOwned()}).then(function(){var t=setInterval(function(){if(typeof WMDL!=="undefined"&&Object.keys(WMDL).length){clearInterval(t);Skins.apply()}},500)})}</script>
 <script>if(window.Addons)Addons.load().then(function(){Addons.apply()});</script></body></html>

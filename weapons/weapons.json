@@ -1,0 +1,138 @@
+{
+    "weapons": [
+        {
+            "name": "AK-47",
+            "type": "Assault Rifle",
+            "damage": 30,
+            "per-damage": 30,
+            "fire-rate": 600,
+            "magazine-size": 30,
+            "reload-time": 2.5,
+            "range": "400m",
+            "price": 2700,
+            "fire-mode": [
+                "Semi-Automatic",
+                "Automatic"
+            ],
+            "fire-sound": "ak47_fire.wav",
+            "reload-sound": "ak47_reload.wav",
+            "recoil-pattern": {
+                "vertical": 2.5,
+                "horizontal": 1.0
+            },
+            "equip-sound": "ak47_get.wav",
+            "size": {
+                "length": 880,
+                "width": 70,
+                "height": 200
+            }
+        },
+        {
+            "name": "Combat Knife",
+            "type": "Melee",
+            "damage": 999,
+            "per-damage": 999,
+            "fire-rate": 100,
+            "range": "2.6m",
+            "fire-mode": [
+                "Melee"
+            ]
+        },
+        {
+            "name": "M134 Minigun",
+            "type": "Machine Gun",
+            "damage": 12,
+            "per-damage": 12,
+            "fire-rate": 2000,
+            "magazine-size": 500,
+            "reload-time": 25,
+            "range": "300m",
+            "fire-mode": [
+                "Automatic"
+            ]
+        },
+        {
+            "name": "M24 Sniper",
+            "type": "Sniper Rifle",
+            "damage": 70,
+            "per-damage": 300,
+            "fire-rate": 55,
+            "magazine-size": 5,
+            "reload-time": 2.4,
+            "range": "1000m",
+            "fire-mode": [
+                "Bolt-Action"
+            ]
+        },
+        {
+            "name": "M4A1",
+            "type": "Assault Rifle",
+            "damage": 14,
+            "per-damage": 42,
+            "fire-rate": 667,
+            "magazine-size": 30,
+            "reload-time": 1.6,
+            "range": "400m",
+            "fire-mode": [
+                "Semi-Automatic",
+                "Automatic"
+            ]
+        },
+        {
+            "name": "M9 Pistol",
+            "type": "Pistol",
+            "damage": 22,
+            "per-damage": 66,
+            "fire-rate": 273,
+            "magazine-size": 12,
+            "reload-time": 1.2,
+            "range": "100m",
+            "fire-mode": [
+                "Semi-Automatic"
+            ]
+        },
+        {
+            "name": "MP7 SMG",
+            "type": "Submachine Gun",
+            "damage": 9,
+            "per-damage": 27,
+            "fire-rate": 1000,
+            "magazine-size": 40,
+            "reload-time": 1.4,
+            "range": "150m",
+            "fire-mode": [
+                "Semi-Automatic",
+                "Automatic"
+            ]
+        },
+        {
+            "name": "RPG-7",
+            "type": "Rocket Launcher",
+            "damage": 0,
+            "per-damage": 0,
+            "fire-rate": 40,
+            "magazine-size": 1,
+            "reload-time": 3.2,
+            "range": "300m",
+            "fire-mode": [
+                "Single-Shot"
+            ],
+            "projectile": "homing rocket",
+            "targets": "vehicles and helicopters"
+        },
+        {
+            "name": "SPAS-12",
+            "type": "Shotgun",
+            "damage": 9,
+            "per-damage": 18,
+            "fire-rate": 75,
+            "magazine-size": 6,
+            "reload-time": 2.0,
+            "range": "40m",
+            "fire-mode": [
+                "Semi-Automatic"
+            ],
+            "pellets": 7
+        }
+    ]
+}

@@ -1,0 +1,78 @@
+{
+    "transports": [
+        {
+            "name": "BTR APC",
+            "type": "Armored personnel carrier",
+            "hp": 520,
+            "armor-multiplier": 0.22,
+            "max-speed": 9,
+            "speed-unit": "game units per second",
+            "weapon-range": 32,
+            "weapon-damage": 3,
+            "weapon-fire-interval": 0.14,
+            "seats": 1
+        },
+        {
+            "name": "Gun Jeep",
+            "type": "Light vehicle with machine gun",
+            "hp": 180,
+            "armor-multiplier": 0.7,
+            "max-speed": 13,
+            "speed-unit": "game units per second",
+            "weapon-range": 30,
+            "weapon-damage": 3,
+            "weapon-fire-interval": 0.18,
+            "seats": 1
+        },
+        {
+            "name": "Jeep",
+            "type": "Light vehicle",
+            "hp": 140,
+            "armor-multiplier": 0.8,
+            "max-speed": 16,
+            "speed-unit": "game units per second",
+            "weapon-range": 6,
+            "weapon-damage": 12,
+            "weapon-fire-interval": 1,
+            "seats": 1
+        },
+        {
+            "name": "Mudskipper APC",
+            "type": "Amphibious APC",
+            "hp": 420,
+            "armor-multiplier": 0.25,
+            "max-speed": 7,
+            "speed-unit": "game units per second",
+            "weapon-range": 28,
+            "weapon-damage": 3,
+            "weapon-fire-interval": 0.12,
+            "seats": 1
+        },
+        {
+            "name": "Snowmobile",
+            "type": "Snow vehicle",
+            "max-speed": 32,
+            "speed-unit": "game units per second",
+            "seats": 1
+        },
+        {
+            "name": "Speed Boat",
+            "type": "Water craft",
+            "max-speed": 28,
+            "speed-unit": "game units per second",
+            "seats": 1
+        },
+        {
+            "name": "Tank",
+            "type": "Armored vehicle",
+            "hp": 700,
+            "armor-multiplier": 0.12,
+            "max-speed": 5,
+            "speed-unit": "game units per second",
+            "weapon-range": 60,
+            "weapon-damage": 25,
+            "weapon-fire-interval": 3,
+            "seats": 1
+        }
+    ]
+}

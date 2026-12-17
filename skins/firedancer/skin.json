@@ -1,0 +1,16 @@
+{
+    "name": "Firedancer",
+    "weapon": "AK-47",
+    "rarity": "Epic",
+    "game-price": 2700,
+    "description": "A fiery skin that dances with flames, perfect for those who want to stand out on the battlefield.",
+    "texture": "firedancer_texture.png",
+    "model": "firedancer_model.obj",
+    "weapon_image": "firedancer_weapon_image.png",
+    "sound_effects": {
+        "fire": "firedancer_fire.wav",
+        "reload": "firedancer_reload.wav",
+        "equip": "firedancer_equip.wav"
+    },
+    "game": "Battle Face"
+}
