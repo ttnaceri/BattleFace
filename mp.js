@@ -42,6 +42,11 @@
     status: ''
   };
 
+  function englishOr(text, fallback) {
+    text = String(text == null ? '' : text);
+    return (text === '' || /[^\x00-\x7F]/.test(text)) ? fallback : text;
+  }
+
   function inFuzz() { return !!window.parent && window.parent !== window; }
   function isOnline() { return inFuzz() && !!(MP.profile && MP.profile.id); }
 
@@ -49,12 +54,12 @@
 
   function request(action, extra) {
     return new Promise(function (resolve, reject) {
-      if (!inFuzz()) return reject(new Error('Multiplayer faqat Fuzz ichida ishlaydi'));
-      if (!isOnline()) return reject(new Error('Multiplayer uchun Fuzz akkauntiga kiring'));
+      if (!inFuzz()) return reject(new Error('Multiplayer works only inside Fuzz'));
+      if (!isOnline()) return reject(new Error('Sign in to Fuzz to use multiplayer'));
       var requestId = 'bf' + (++seq) + '_' + Date.now();
       var timer = setTimeout(function () {
         delete pending[requestId];
-        reject(new Error('Fuzz javob bermadi, qayta urinib ko‘ring'));
+        reject(new Error('Fuzz did not respond. Try again.'));
       }, REQUEST_TIMEOUT_MS);
       pending[requestId] = { resolve: resolve, reject: reject, timer: timer };
       // Only these keys are sent. Never add a token, userId or telegram id here.
@@ -80,7 +85,7 @@
       clearTimeout(entry.timer);
       delete pending[data.requestId];
       if (data.success) entry.resolve(data.data);
-      else entry.reject(new Error(String(data.error || 'Xato yuz berdi')));
+      else entry.reject(new Error(englishOr(data.error, 'Request failed. Try again.')));
     }
   });
 
@@ -119,14 +124,13 @@
     if (!actions) return;
     actions.innerHTML = '';
     var online = isOnline();
-    if (!inFuzz()) setStatus('Offline: multiplayer faqat Fuzz ichida ishlaydi. Yakkaxon o‘yin ishlayapti.');
-    else if (!online) setStatus('Fuzz akkauntiga kiring. Multiplayer hisob talab qiladi.');
-    else if (!MP.room) setStatus('Akkaunt: ' + MP.profile.nickname + '. Xona tanlang.');
+    if (!inFuzz()) setStatus('Offline: multiplayer works only inside Fuzz. Single-player still works.');
+    else if (!online) setStatus('Sign in to Fuzz. Multiplayer needs an account.');
+    else if (!MP.room) setStatus('Signed in as ' + MP.profile.nickname + '. Choose a server.');
     actions.appendChild(btn('MATCHMAKE', matchmake, true));
     actions.appendChild(btn('SERVERS', openServers));
     actions.appendChild(btn('PRIVATE JOIN', openPrivateJoin));
     actions.appendChild(btn('CREATE SERVER (PRO)', openCreateServer));
-    actions.appendChild(btn('ADDONS', openAddons));
     actions.appendChild(btn('LEAVE', function () { leaveRoom(false); }));
     [].forEach.call(actions.querySelectorAll('button'), function (b) {
       if (b.textContent !== 'LEAVE') b.disabled = !online;
@@ -139,14 +143,14 @@
     if (!box) return;
     box.innerHTML = '';
     if (!rooms.length) {
-      box.textContent = 'Ochiq xonalar yo‘q. MATCHMAKE yoki CREATE ROOM bosing.';
+      box.textContent = 'No open servers. Press MATCHMAKE or CREATE SERVER.';
       return;
     }
     rooms.forEach(function (room) {
       var row = document.createElement('div');
       row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #1d241d';
       var info = document.createElement('span');
-      info.textContent = 'Kod ' + room.code + ' · ' + room.players.length + ' / ' + room.maxPlayers;
+      info.textContent = 'Code ' + room.code + ' · ' + room.players.length + ' / ' + room.maxPlayers;
       row.appendChild(info);
       row.appendChild(btn('JOIN', function () { joinRoom(room.id); }));
       box.appendChild(row);
@@ -168,11 +172,11 @@
 
   function enterRoom(data) {
     var room = data && data.room;
-    if (!room || !room.id) return setStatus('Xona ma’lumoti kelmadi');
+    if (!room || !room.id) return setStatus('Server data is missing');
     MP.room = room;
     MP.roomId = room.id;
     MP.myId = MP.profile.id;
-    setStatus('Xona ' + room.code + ' ga ulanmoqda...');
+    setStatus('Connecting to server ' + room.code + '...');
     connectTicket();
   }
 
@@ -188,22 +192,25 @@
   function connect(url) {
     closeSocket();
     MP.intentionalClose = false;
-    var ws = new WebSocket(url);
+    if (!/^wss?:\/\//.test(url)) { setStatus('Server returned an invalid connection address'); return; }
+    if (location.protocol === 'https:' && url.indexOf('ws://') === 0) { setStatus('Blocked: insecure ws:// connection on an https page'); return; }
+    var ws;
+    try { ws = new WebSocket(url); } catch (e) { setStatus('Cannot open connection: ' + englishOr(e.message, 'unknown error')); return; }
     MP.ws = ws;
-    ws.onopen = function () { setStatus('Ulandi. Boshqa o‘yinchilar kutilmoqda...'); };
+    ws.onopen = function () { setStatus('Connected. Waiting for other players...'); };
     ws.onmessage = function (event) { handleMessage(event.data); };
-    ws.onerror = function () { setStatus('WebSocket xatosi'); };
+    ws.onerror = function () { setStatus('Connection error'); };
     ws.onclose = function () {
       if (ws !== MP.ws) return;
       MP.ws = null;
       if (MP.intentionalClose || !MP.roomId) return;
       if (MP.retries < RECONNECT_MAX) {
         MP.retries++;
-        setStatus('Aloqa uzildi, qayta ulanmoqda (' + MP.retries + '/' + RECONNECT_MAX + ')');
+        setStatus('Connection lost, reconnecting (' + MP.retries + '/' + RECONNECT_MAX + ')');
         clearTimeout(ticketTimer);
         ticketTimer = setTimeout(connectTicket, 1000 * MP.retries);
       } else {
-        setStatus('Aloqa uzildi. Xonadan chiqildi.');
+        setStatus('Connection lost. You left the server.');
         leaveRoom(true);
       }
     };
@@ -233,11 +240,11 @@
           if (p.id !== MP.myId) ensureRemote(p.id, p.name, (msg.positions || {})[p.id], p.online !== false);
         });
         if (!MP.active) startMatch();
-        setStatus('Xona ' + MP.room.code + ' · ' + MP.room.players.length + ' / ' + MP.room.maxPlayers + ' o‘yinchi');
+        setStatus('Server ' + MP.room.code + ' · ' + MP.room.players.length + ' / ' + MP.room.maxPlayers + ' players');
         break;
       case 'player_joined':
         if (msg.player && msg.player.id !== MP.myId) ensureRemote(msg.player.id, msg.player.name, null, true);
-        setStatus('Yangi o‘yinchi: ' + (msg.player && msg.player.name));
+        setStatus('New player: ' + (msg.player && msg.player.name));
         break;
       case 'player_left':
         if (msg.player && MP.remotes[msg.player.id]) setRemoteOnline(msg.player.id, false);
@@ -251,7 +258,7 @@
         onRemoteState(msg.playerId, msg.payload);
         break;
       case 'error':
-        setStatus(String(msg.error || 'Server xatosi'));
+        setStatus(englishOr(msg.error, 'The server rejected the request'));
         break;
       default:
         break;
@@ -349,8 +356,9 @@
     MP.active = true;
     panel.style.display = 'none';
     startArena();
+    Object.keys(MP.remotes).forEach(function (id) { world.add(MP.remotes[id].group); });
     upd();
-    sub('Multiplayer: Kod ' + MP.room.code + '. Dushmanlar yo‘q, boshqa o‘yinchilar bilan birga yuring.');
+    sub('Multiplayer: server ' + MP.room.code + '. No enemies here. Move with the other players.');
   }
 
   function leaveRoom(silent) {
@@ -366,7 +374,7 @@
     MP.active = false;
     removeAllRemotes();
     if (!silent) refreshLobby();
-    else setStatus('Xonadan chiqildi.');
+    else setStatus('You left the server.');
   }
 
   MP.onDeath = function () {
@@ -374,7 +382,7 @@
     MP.dying = true;
     state = 'respawn';
     P.hp = 0;
-    sub('Siz yiqildingiz. ' + Math.round(RESPAWN_MS / 1000) + ' soniyadan keyin qayta tirilasiz.');
+    sub('You were killed. Respawning in ' + Math.round(RESPAWN_MS / 1000) + ' seconds.');
     sendWs({ type: 'state', payload: { alive: false } });
     setTimeout(function () {
       if (!MP.active) return;
@@ -383,7 +391,7 @@
       state = 'play';
       MP.dying = false;
       sendWs({ type: 'state', payload: { alive: true, hp: 100 } });
-      sub('Qayta tirildingiz.');
+      sub('Respawned.');
     }, RESPAWN_MS);
   };
 
@@ -418,7 +426,7 @@
     });
   };
 
-  /* ---------- Popups: servers table, private join, create server (PRO), addons ---------- */
+  /* ---------- Popups: servers table, private join, create server (PRO) ---------- */
 
   var popup = document.createElement('div');
   popup.id = 'mpPopup';
@@ -536,29 +544,6 @@
       var go = btn('CREATE', function () { createRoom(); popup.style.display = 'none'; });
       go.style.marginTop = '10px';
       body.appendChild(go);
-    });
-  }
-
-  function openAddons() {
-    showPopup('ADDONS', function (body) {
-      body.appendChild(note('Addons are JSON mods placed in the "addons" folder. Reload the page after adding one.'));
-      var list = document.createElement('div');
-      body.appendChild(list);
-      if (!window.Addons) { list.textContent = 'Addon system not loaded.'; return; }
-      window.Addons.load().then(function (items) {
-        if (!items.length) { list.textContent = 'No addons found in the addons folder.'; return; }
-        items.forEach(function (a) {
-          var row = document.createElement('label');
-          row.style.cssText = 'display:block;padding:8px 0;border-bottom:1px solid #1d241d';
-          var cb = document.createElement('input');
-          cb.type = 'checkbox';
-          cb.checked = a.enabled;
-          cb.onchange = function () { window.Addons.setEnabled(a.id, cb.checked); };
-          row.appendChild(cb);
-          row.appendChild(document.createTextNode(' ' + a.name + ' v' + a.version + ' · ' + a.type + (a.error ? ' · INVALID: ' + a.error : '')));
-          list.appendChild(row);
-        });
-      });
     });
   }
 
