@@ -76,6 +76,7 @@
     if (data.type === 'fuzz:identity') {
       var p = data.profile || {};
       MP.profile = p.id ? { id: String(p.id), nickname: String(p.nickname || 'Player').slice(0, 32) } : null;
+      renderUserBar();
       refreshLobby();
       return;
     }
@@ -126,7 +127,7 @@
     var online = isOnline();
     if (!inFuzz()) setStatus('Offline: multiplayer works only inside Fuzz. Single-player still works.');
     else if (!online) setStatus('Sign in to Fuzz. Multiplayer needs an account.');
-    else if (!MP.room) setStatus('Signed in as ' + MP.profile.nickname + '. Choose a server.');
+    else if (!MP.room) setStatus('Fuzz account: ' + MP.profile.nickname + '. Choose a server.');
     actions.appendChild(btn('MATCHMAKE', matchmake, true));
     actions.appendChild(btn('SERVERS', openServers));
     actions.appendChild(btn('PRIVATE JOIN', openPrivateJoin));
@@ -554,6 +555,94 @@
   document.getElementById('mpBack').onclick = function () { panel.style.display = 'none'; };
 
   MP.leave = leaveRoom;
+
+
+  /* ---------- Main menu: signed-in name, modes, Backpack, Achievements ---------- */
+
+  var userBar = document.createElement('div');
+  userBar.id = 'mpUserBar';
+  userBar.style.cssText = 'position:absolute;left:0;right:0;bottom:14px;text-align:center;font-family:Arial,sans-serif;font-size:13px;letter-spacing:2px;color:#e3ecd9;opacity:.85;pointer-events:none';
+  mmEl.appendChild(userBar);
+
+  // Story mode uses the Battle Face character name. The Fuzz account name is used only in multiplayer (lobby).
+  var PLAYER_CHARACTER = 'Tom';
+  function renderUserBar() {
+    userBar.textContent = 'STORY · PLAYING AS ' + PLAYER_CHARACTER.toUpperCase();
+  }
+
+  // Achievements are computed from local stats (see game STAT). Pure function, testable.
+  var ACHIEVEMENTS = [
+    { id: 'first-blood', name: 'First Blood', desc: 'Eliminate your first enemy', check: function (s) { return s.kills >= 1; } },
+    { id: 'ten-down', name: 'Ten Down', desc: 'Eliminate 10 enemies', check: function (s) { return s.kills >= 10; } },
+    { id: 'fifty-down', name: 'Fifty Down', desc: 'Eliminate 50 enemies', check: function (s) { return s.kills >= 50; } },
+    { id: 'first-objective', name: 'Objective Complete', desc: 'Complete a mission', check: function (s) { return Object.keys(s.missions || {}).length >= 1; } },
+    { id: 'half-campaign', name: 'Halfway There', desc: 'Complete 10 missions', check: function (s) { return Object.keys(s.missions || {}).length >= 10; } },
+    { id: 'never-quit', name: 'Never Quit', desc: 'Fall 10 times and keep going', check: function (s) { return s.deaths >= 10; } }
+  ];
+  MP._achievements = function (stat) {
+    return ACHIEVEMENTS.map(function (a) { return { id: a.id, name: a.name, desc: a.desc, unlocked: !!a.check(stat || {}) }; });
+  };
+
+  function openBackpack() {
+    showPopup('BACKPACK', function (body) {
+      body.appendChild(note('Choose a skin for each weapon. Skins you do not own are not shown. Reload the game after changing skins.'));
+      if (!window.Skins) { body.appendChild(note('Skin system not loaded.')); return; }
+      var owned = Skins._owned();
+      var models = [
+        ['ak', 'AK-47'], ['m4', 'M4A1'], ['pistol', 'M9 Pistol'], ['sniper', 'M24 Sniper'], ['smg', 'MP7 SMG'], ['spas', 'SPAS-12']
+      ];
+      models.forEach(function (m) {
+        var row = document.createElement('div');
+        row.style.cssText = 'margin:8px 0';
+        row.innerHTML = '<div style="margin-bottom:4px">' + m[1] + '</div>';
+        var sel = document.createElement('select');
+        sel.style.cssText = 'width:100%;padding:8px;background:#100b0a;color:#fff;border:1px solid #6b7a63';
+        var none = document.createElement('option');
+        none.value = ''; none.textContent = 'Default';
+        sel.appendChild(none);
+        owned.filter(function (sk) { return Skins.WEAPON_MAP[sk.data.weapon].model === m[0]; }).forEach(function (sk) {
+          var o = document.createElement('option');
+          o.value = sk.id; o.textContent = sk.data.name + ' (' + sk.data.rarity + ')';
+          sel.appendChild(o);
+        });
+        sel.value = Skins.loadout()[m[0]] || '';
+        sel.onchange = function () { Skins.setLoadout(m[0], sel.value || null); };
+        row.appendChild(sel);
+        body.appendChild(row);
+      });
+      if (!owned.length) body.appendChild(note('You do not own any skins yet. Buy skins in Fuzz; they appear here automatically.'));
+    });
+  }
+
+  function openAchievements() {
+    showPopup('ACHIEVEMENTS', function (body) {
+      var list = MP._achievements(window.STAT || {});
+      var done = list.filter(function (a) { return a.unlocked; }).length;
+      body.appendChild(note(done + ' / ' + list.length + ' unlocked. Progress is saved on this device.'));
+      list.forEach(function (a) {
+        var row = document.createElement('div');
+        row.style.cssText = 'padding:9px 0;border-bottom:1px solid #1d241d;opacity:' + (a.unlocked ? '1' : '.5');
+        row.innerHTML = '<b style="color:' + (a.unlocked ? '#f0b429' : '#e3ecd9') + '">' + (a.unlocked ? '\u2713 ' : '\u2022 ') + a.name + '</b><div style="font-size:13px;opacity:.8">' + a.desc + '</div>';
+        body.appendChild(row);
+      });
+    });
+  }
+
+  function addMenuButton(label, onClick) {
+    var b = document.createElement('button');
+    b.textContent = label;
+    b.style.cssText = 'padding:13px 22px;font-size:17px;letter-spacing:5px;text-align:left;background:#141a14;color:#e3ecd9;border:1px solid #6b7a63;cursor:pointer;font-weight:bold';
+    b.onclick = onClick;
+    document.getElementById('mmb').appendChild(b);
+  }
+
+  // Menu: PLAY becomes STORY (players vs bots missions); MULTIPLAYER stays; add BACKPACK and ACHIEVEMENTS.
+  [].forEach.call(document.querySelectorAll('#mmb button'), function (b) {
+    if (b.textContent === 'PLAY') b.textContent = 'STORY';
+  });
+  addMenuButton('BACKPACK', openBackpack);
+  addMenuButton('ACHIEVEMENTS', openAchievements);
+  renderUserBar();
 
   // Test hooks (no effect on gameplay)
   MP._request = request;

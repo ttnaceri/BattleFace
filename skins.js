@@ -99,10 +99,27 @@
   }
 
   /* Applies owned skins to the in-game weapons. Call once models are ready. */
+  var LOADOUT_KEY = 'bfloadout';
+  function loadout() {
+    try { return JSON.parse(localStorage.getItem(LOADOUT_KEY) || '{}'); } catch (e) { return {}; }
+  }
+  function setLoadout(model, skinId) {
+    var m = loadout();
+    if (skinId) m[model] = skinId; else delete m[model];
+    try { localStorage.setItem(LOADOUT_KEY, JSON.stringify(m)); } catch (e) { /* private mode */ }
+  }
+  // The skin the player picked for a weapon model, only if they still own it.
+  function chosenFor(model) {
+    var pick = loadout()[model];
+    return ownedSkins().filter(function (s) { return WEAPON_MAP[s.data.weapon].model === model; })
+      .filter(function (s) { return s.id === pick; })[0] || null;
+  }
+
   function apply() {
-    ownedSkins().forEach(function (s) {
+    Object.keys(WEAPON_MAP).map(function (k) { return WEAPON_MAP[k].model; }).forEach(function (model) {
+      var s = chosenFor(model);
+      if (!s || applied[model] === s.id) return;
       var map = WEAPON_MAP[s.data.weapon];
-      if (!map || applied[map.model]) return;
       applied[map.model] = s.id;
       var se = s.data.sound_effects || {};
       if (se.fire && map.sound) loadSoundOverride(s.folder + se.fire, map.sound);
@@ -122,6 +139,7 @@
   window.Skins = {
     validate: validate, load: load, syncOwned: syncOwned, apply: apply,
     _setOwnedForTest: setOwnedForTest, _skins: function () { return skins; }, _applied: applied,
+    _owned: function () { return ownedSkins(); }, loadout: loadout, setLoadout: setLoadout, chosenFor: chosenFor,
     WEAPON_MAP: WEAPON_MAP
   };
 })();
